@@ -99,8 +99,8 @@ button:focus-visible,.tab:focus-visible,.card:focus-visible,.file:focus-visible{
  <div class="tree"><i></i><i></i><b></b></div>
  <div class="ground"></div>
  <div class="menu">
-  <h1>Portfolio</h1>
-  <h6>  still editing ... not done</h6>
+  <h1> Portfolio</h1>
+  <h2> NOT DONE!!!!!!!!!!!!! </h2>
   <button class="pill" id="play"><span>Play</span></button>
   <button class="pill" id="exit"><span>Exit</span></button>
  </div>
@@ -125,70 +125,109 @@ button:focus-visible,.tab:focus-visible,.card:focus-visible,.file:focus-visible{
 <section id="bye" class="screen"><div class="bye">Thanks for visiting!<br> Refresh to play again.</div></section>
 
 <script>
-/* ===================== EDIT YOUR CONTENT HERE =====================
-
- FILES go in a folder next to index.html, e.g.:
-   index.html
-   help.png
-   me.png                (your About photo)
-   emc100/1.png, emc100/2.png, ...
-   emc104/script.pdf
-
- Each task has a "text" and a list of "files". A file can be:
-   "emc100/1.png"                       -> shown as an image
-   "emc104/script.pdf"                  -> shown as a PDF card (opens in new tab)
-   "https://youtube.com/..."            -> shown as a link card
-   {src:"emc100/1.png", label:"Cube"}   -> same, with your own caption
-   {src:"https://...", label:"Watch my animation"}
-
- THUMBNAILS: each course card shows a picture. By default it uses the first
- image in that course. To choose your own, add thumb:"path.png" like EMC 100.
- For the category cards, fill in CAT_THUMBS below.
-
- If an image file is missing, the container shows "Missing: path" so you
- know which file to add.
-==================================================================== */
 const ME = {
-  name:"Your Name", birthday:"January 1, 2000", address:"San Mateo, Philippines",
-  photo:"me.png",   // put your photo here, or set to "" to show a placeholder
-  bio:"Hi! I'm a student who loves drawing and building things. Welcome to my little world."
+  name: "Chelsy Xyza Shane A. Pineda",
+  birthday: "January 18, 2006",
+  address: "Rizal, Philippines",
+  photo: "pfp.JPG",
+  bio: "Hi! I'm a student who loves drawing and building things. Welcome to my little world.  NAWAWALA RESUME KO DITO UY",
+  resumeFile: "resume.pdf",
+  resumeLabel: "📄 View My Resume"
 };
 
 const PROJECTS = {
   "School Projects":{
     "EMC 100 - Introduction to MultiMedia Computing":{thumb:"emc100/1.png", tasks:[
-      {text:"Lab activity done in sketchbook: Cube, Sphere, Cone Composition",
-       files:["emc100/1.png"]},
-      {text:"Still life assignment: the drawing and the reference image I took",
-       files:[{src:"emc100/2.png",label:"Drawing"},{src:"emc100/3.png",label:"Reference"}]}
+      {text:"nahihiya maglagay e noh XD",
+       files:[".png"]},
+    {text:"Final Exam: Read the Exam instructions and submit your video project (mp4) here", files:[
+          {src:"wala pa gawa eh", label:"Final Exam"}
+        ]},
+
     ]},
     "EMC 101 - Free hand and Digital Drawing":{tasks:[
-      {text:"Freehand drawing activities", files:["emc101/1.png","emc101/2.png"]},
-      {text:"Digital drawing activities",  files:["emc101/3.png","emc101/4.png"]}
-    ]},
-    "EMC 102 - Introduction to Animation":{tasks:[
-      {text:"Animation exercises", files:["emc102/1.png","emc102/2.png",
-        {src:"https://www.youtube.com/",label:"Watch my animation"}]}
-    ]},
+      {text:"Upload a picture of your front page design", files:["chess.png"]},
+      {text:"Upload a picture of your lab activity done in sketchbook. Cube, Sphere, Cone Composition",  files:["Shapes.jpg"]},
+      {text:"Upload a picture of your still life assignment done in sketchbook. Both the drawing and the reference image you took", files:["remote.jpg"]},
+      {text:"Upload a picture of your lab activity done in sketchbook. Color Wheel and Apple Color Harmonies", files:["apple.jpg"]},
+      {text:"Upload a picture of your assignment/quiz done in sketchbook. Traditional illustration using color harmonies", files:["blue.jpg"]},
+      {text:"Exam Prelims", files:["1011.jpg"]},
+      {text:"Exam Midterms", files:["oc exam.png"]},
+      {text:"Midterm Week 7 Activity: Upload drawing of your classmate using sighting technique and grid method portrait", files:["me.jpg"]},
+      {text:"Midterm Week 8 Activity: Upload digital art drawing done in the computer lab that represents you or your interests. Must show utilization of layer techniques", files:["dino.png"]},
+      {text:"Midterm Week 9 Activity:Upload art collab activity done with a classmate that utilizes art bases and proper layer techniques", files:["base.png"]},
+      {text:"Midterm Week 10 Activity: Upload character concept design done in lab, based on pre-existing IP (Make sure to include what IP you based your character on)", files:["evil potato.png"]},
+      {text:"Finals Week 16 Activity: Upload your painting sketch and annotation", files:["101.png"]},
+      {text:"Final Exam", files:["finals ywy.jpg"]},
+      {text:"Finals Week 17 Activity: Submit your narrative illustration activity and written story. Read the instructions below on how to construct your image", files:[".jpg"]},
+  
+ ]},
+
+
+      "EMC 102 - Introduction to Animation":{tasks:[
+        {text:"Final ACTIVITY # 3: CHARACTER DESIGN", files:["tham.jpg","Zai.jpg","Zandik.jpg"]},
+        {text:"Midterms", files:[
+          {src:"https://drive.google.com/drive/folders/1K1JwroQdhXkwjLDlzQ4dnzlVF2jjmV_A?usp=sharing", label:"MIDTERM ACTIVITY # 1 and 2"}
+        ]},
+        {text:"Animations", files:[
+          {src:"https://drive.google.com/file/d/154Mle7RMXdORLUxez2pshzXTkzdNnOg5/view?usp=sharing", label:"First Animation film Incomplete"}
+        ]},
+        {text:"Activity # 3:", files:[{"src":"activity 3.pdf"}]}
+      ]},
+
+
     "EMC 103 - Digital Photography":{tasks:[
       {text:"Photography activities", files:["1p.JPG","2p.png","3p.png","4p.png","5p.png","6p.png","7p.png","8p.jpg","9p.JPG","10p.JPG","11p.JPG","12p.JPG","13p.jpg","14p.jpg","15p.jpg","16p.jpg"]}
     ]},
+
+
     "EMC 104 - Script Writing and Story Board Design":{tasks:[
-      {text:"Script", files:[{"src":"Home - Final Script.pdf", "src":"Home - Final Storyboard.pdf"}]},
-      {text:"Storyboard", files:[{"src":"Home - Final Storyboard.pdf"}]}
+      {text:"ACTIVITY # 1: BASICS OF SCRIPTWRITING", files:[{"src":"snowy day.pdf"}]},
+      {text:"ACTIVITY # 2: BASICS OF SCRIPTWRITING 2", files:[{"src":"snowy day another.pdf"}]},
+      {text:"ACTIVITY # 3: STORYBOARDING", files:[{"src":"act 3 story.pdf"}]},
+      {text:"MIDTERM ACTIVITY # 2", files:["m1.jpg","m3.jpg","mm2.jpg"]},
+      {text:"MIDTERM ACTIVITY # 3", files:[{"src":"MIDTERM ACTIVITY 3.pdf"}]},
+
+      {text:"Final Script", files:[{"src":"Home - Final Script.pdf"}]},
+      {text:"FinalStoryboard", files:[{"src":"Home - Final Storyboard.pdf"}]}
     ]},
+
     "EMC 200 - Principles of 2D Animation":{tasks:[
-      {text:"2D animation exercises", files:["emc200/1.png","emc200/2.png",
-        {src:"https://www.youtube.com/",label:"Watch on YouTube"}]}
+      {text:"Upload your bouncy ball activity (Either gif, mp4)", files:[
+        {src:"https://drive.google.com/drive/folders/1uX6xOQuf5btVmu8q0-Na-dL-SCIjuZRz?usp=sharing", label:"hahaha"}
+      ]},
+      {text:"Upload your anticipation animation (The Jumping/Punch/Your choice) in gif or mp4 format", files:[
+        {src:"https://drive.google.com/drive/folders/1uX6xOQuf5btVmu8q0-Na-dL-SCIjuZRz?usp=sharing", label:"hahaha"}
+      ]},
+      {text:"Submit your follow-through animation (hair, clothing, accessories) in gif or mp4 format", files:[
+        {src:"https://drive.google.com/drive/folders/1uX6xOQuf5btVmu8q0-Na-dL-SCIjuZRz?usp=sharing", label:"hahaha"}
+      ]},
+    {text:"Upload your prelim exam here. Submit your animation as an mp4 file. Submit your 150 word description in the submission bin caption or in a seperate text file.", files:[
+        {src:"https://drive.google.com/drive/folders/1uX6xOQuf5btVmu8q0-Na-dL-SCIjuZRz?usp=sharing", label:"hahaha"}
+      ]},
+    {text:"Midterm Act 1: Submit a link to your story film concept (story beat sheet):", files:[{"src":"beat sheet.pdf"}]},
+    {text:"Midterm Lab Act 1:Submit your character turnaround (The main character of your short film)", files:[{"src":"character turnaround.pdf"}]},
+    {text:"Midterm Exam Instructions", files:[{"src":"Storyboard Exam.pdf"}]},
+    {text:"Midterm Week 8 Activity:", files:[{"src":"Jazz Film Script Template.pdf"}]},
+    {text:"Midterm Week 9 Activity: lipsync animation", files:[
+        {src:"https://drive.google.com/drive/folders/1uX6xOQuf5btVmu8q0-Na-dL-SCIjuZRz?usp=sharing", label:"hahaha"}
+      ]},
+    {text:"Final exam", files:[
+        {src:"https://drive.google.com/drive/folders/1uX6xOQuf5btVmu8q0-Na-dL-SCIjuZRz?usp=sharing", label:"hahaha"}
+      ]},
     ]},
-    "EMC 201 - Introduction to Game Design and Development anddddddddd EMC 203 - Applied Mathematics for Games ":{tasks:[
-      {text:"Game design document", files:[{src:"emc201/gdd.pdf",label:"Game Design Doc (PDF)"}]},
-      {text:"Game prototype", files:["emc201/1.png",{src:"https://itch.io/",label:"Play my game"}]}
+
+      
+
+    "EMC 201 - Introduction to Game Design and Development & EMC 203 - Applied Mathematics for Games ":{tasks:[
+      {text:"Submit your prelim exam presentation and figma prototype link", files:[
+        {src:"https://www.figma.com/design/OwbEEDimckQyiIGLGdXdhq/Game-mo-bhie?node-id=0-1&p=f", label:"hahaha"}
+      ]},
     ]},
     "EMC 202 - Digital Image Manipulator and Typography":{tasks:[
       {text:"Image manipulation", files:["emc202/1.png","emc202/2.png"]},
       {text:"Typography", files:["emc202/3.png","emc202/4.png"]}
-    ]},
+    ]}
   },
 
   "Projects":{
