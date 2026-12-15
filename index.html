@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio</title>
+<meta name="claude:search" content="A game-style personal portfolio website. A title screen with Play and Exit buttons leads to a scene with a cartoon character standing on a platform and tabbed About and Projects panels. Looks like a pixel-flat video game character select screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#a4ece3;--sky2:#b2f1e0;--ink:#161616;--dg:#0f4306;--g:#21770f;--g2:#2f8f33;--blue:#74b9db;--grey:#b3b3b3;--white:#fff;--red:#d10000;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#a4ece3}}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--sky);font-family:"Space Mono",monospace;color:var(--ink);overflow:hidden}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+/* title */
+#title{background:var(--sky2)}
+.sun{position:absolute;left:30%;top:10%;width:min(16vw,110px);aspect-ratio:1;background:#fbea31;border-radius:50%}
+.cloud{position:absolute;background:#fff;height:40px;width:110px}
+.c1{left:6%;top:12%}.c2{left:36%;top:26%;width:80px}.c3{left:52%;top:6%;width:90px;height:34px}
+.tree{position:absolute;right:6%;bottom:12%;width:min(22vw,160px)}
+.tree i{display:block;background:var(--g2);height:min(11vw,80px)}
+.tree i+i{background:var(--g);width:120%;margin-left:-10%;height:min(11vw,80px)}
+.tree b{display:block;background:#58412c;width:12%;height:min(12vw,90px);margin:0 auto}
+.ground{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(90deg,var(--dg) 70%,var(--g) 70%)}
+.menu{position:absolute;left:8%;top:14%;width:min(340px,70vw)}
+h1{font-family:"Lilita One",sans-serif;font-size:clamp(44px,8vw,76px);margin:0 0 20px;font-weight:400;letter-spacing:1px}
+.pill{display:block;width:100%;margin:0 0 18px;padding:7px;border:0;border-radius:40px;background:var(--blue);cursor:pointer}
+.pill span{display:block;background:#fff;border-radius:40px;padding:12px;font-family:"Lilita One",sans-serif;font-size:24px;color:var(--ink)}
+.pill:hover span,.pill:focus-visible span{background:#fbea31}
+button:focus-visible,.tab:focus-visible,.card:focus-visible,.file:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* game */
+#game{background:var(--sky)}
+.hill{position:absolute;left:3%;bottom:14%;width:0;height:0;border-left:min(14vw,120px) solid transparent;border-right:min(14vw,120px) solid transparent;border-bottom:min(60vh,420px) solid var(--dg)}
+#game .ground{height:16%;background:var(--dg)}
+.stage{position:absolute;left:4%;bottom:6%;width:min(30vw,420px);text-align:center}
+.char{width:100%;max-width:400px;display:block;margin:0 auto -50px;position:relative;z-index:2}
+.plat{position:relative;height:70px}
+.plat i{position:absolute;left:0;right:0;border-radius:50%}
+.plat i:nth-child(1){bottom:0;height:46px;background:var(--grey)}
+.plat i:nth-child(2){bottom:12px;height:46px;background:#fff}
+.plat i:nth-child(3){bottom:22px;height:46px;background:var(--grey)}
+.panelwrap{position:absolute;right:3%;top:4%;width:min(62vw,900px);max-height:90%;display:flex;flex-direction:column}
+.panelwrap[hidden]{display:none}
+.tabs{display:flex;gap:2px;position:relative;z-index:1}
+.tab{font:inherit;font-size:16px;padding:10px 40px;border:1px solid var(--ink);border-bottom:0;border-radius:20px 20px 0 0;background:var(--grey);cursor:pointer}
+.tab[aria-selected=true]{background:#fff}
+.panel{position:relative;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:28px;overflow:auto;min-height:420px}
+.x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--red);font-weight:700;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.about{display:flex;gap:20px;flex-wrap:wrap;padding-right:30px}
+.photo{width:140px;height:140px;border:1px solid var(--ink);border-radius:8px;background:#f2f2f2;display:grid;place-items:center;font-size:12px;overflow:hidden;text-align:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.fields{flex:1;min-width:200px;display:grid;gap:8px;align-content:start}
+.field{border:1px solid var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;display:flex;gap:6px}
+.field b{white-space:nowrap}
+.bio{margin-top:18px;font-size:15px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px;padding:6px 8px}
+.card{background:none;border:0;font:inherit;cursor:pointer;text-align:center;padding:0}
+.thumb{display:block;height:120px;border:1px solid var(--ink);border-radius:8px;background:#f6f6f6;margin-bottom:8px;overflow:hidden}
+.card:hover .thumb{background:#fbea31}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.card small{font-size:13px;font-weight:700}
+.crumb{font-size:13px;font-weight:700;margin:0 0 14px;padding-right:34px}
+.crumb button{font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.task{text-align:center;font-size:14px;font-weight:700;line-height:1.5;margin:24px auto 12px;max-width:560px}
+/* file containers */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0 auto 10px}
+.file{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;border:1px solid var(--ink);border-radius:8px;background:#f6f6f6;color:var(--ink);text-decoration:none;overflow:hidden;font-size:12px;text-align:center;padding:0}
+.file:hover{background:#fbea31}
+.file img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#fff}
+.file .cap{display:block;padding:6px 8px;font-size:12px;font-weight:700;word-break:break-word}
+.file.doc{padding:14px 8px;gap:6px}
+.file.doc .ico{font-family:"Lilita One",sans-serif;font-size:22px;border:2px solid var(--ink);border-radius:6px;padding:2px 10px;background:#fff}
+.file.pdf .ico{color:var(--red)}
+.file.link .ico{color:#0b5fa5}
+.file.missing{border-style:dashed;color:#666;padding:14px 8px;cursor:default}
+.file.missing:hover{background:#f6f6f6}
+.empty{text-align:center;font-size:12px;color:#666;margin:6px 0 14px}
+.back{position:absolute;left:5%;bottom:3%;font-family:"Space Mono",monospace;font-size:15px;padding:6px 22px;border:0;border-radius:20px;background:#d9d9d9;cursor:pointer;z-index:3}
+.back:hover{background:#fbea31}
+.bye{display:grid;place-items:center;height:100%;font-family:"Lilita One",sans-serif;font-size:36px;text-align:center;padding:20px}
+@media (max-width:700px){
+ .stage{width:46vw;left:1%;bottom:9%}.hill{display:none}
+ .panelwrap{width:96vw;right:2%;top:2%;max-height:60%}
+ .panel{min-height:200px;padding:20px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+ .thumb{height:90px}
+ .files{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+ .back{bottom:2%}
+}
+</style>
+</head>
+<body>
+
+<section id="title" class="screen on">
+ <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+ <div class="tree"><i></i><i></i><b></b></div>
+ <div class="ground"></div>
+ <div class="menu">
+  <h1>Portfolio</h1>
+  <h6>  still editing ... not done</h6>
+  <button class="pill" id="play"><span>Play</span></button>
+  <button class="pill" id="exit"><span>Exit</span></button>
+ </div>
+</section>
+
+<section id="game" class="screen">
+ <div class="hill"></div><div class="ground"></div>
+ <div class="stage">
+  <img class="char" src="help.png" alt="My character">
+  <div class="plat"><i></i><i></i><i></i></div>
+ </div>
+ <div class="panelwrap" id="pw">
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="tAbout" aria-selected="true">About</button>
+   <button class="tab" role="tab" id="tProj" aria-selected="false">Projects</button>
+  </div>
+  <div class="panel" id="panel"></div>
+ </div>
+ <button class="back" id="back">Back</button>
+</section>
+
+<section id="bye" class="screen"><div class="bye">Thanks for visiting!<br> Refresh to play again.</div></section>
+
+<script>
+/* ===================== EDIT YOUR CONTENT HERE =====================
+
+ FILES go in a folder next to index.html, e.g.:
+   index.html
+   help.png
+   me.png                (your About photo)
+   emc100/1.png, emc100/2.png, ...
+   emc104/script.pdf
+
+ Each task has a "text" and a list of "files". A file can be:
+   "emc100/1.png"                       -> shown as an image
+   "emc104/script.pdf"                  -> shown as a PDF card (opens in new tab)
+   "https://youtube.com/..."            -> shown as a link card
+   {src:"emc100/1.png", label:"Cube"}   -> same, with your own caption
+   {src:"https://...", label:"Watch my animation"}
+
+ THUMBNAILS: each course card shows a picture. By default it uses the first
+ image in that course. To choose your own, add thumb:"path.png" like EMC 100.
+ For the category cards, fill in CAT_THUMBS below.
+
+ If an image file is missing, the container shows "Missing: path" so you
+ know which file to add.
+==================================================================== */
+const ME = {
+  name:"Your Name", birthday:"January 1, 2000", address:"San Mateo, Philippines",
+  photo:"me.png",   // put your photo here, or set to "" to show a placeholder
+  bio:"Hi! I'm a student who loves drawing and building things. Welcome to my little world."
+};
+
+const PROJECTS = {
+  "School Projects":{
+    "EMC 100 - Introduction to MultiMedia Computing":{thumb:"emc100/1.png", tasks:[
+      {text:"Lab activity done in sketchbook: Cube, Sphere, Cone Composition",
+       files:["emc100/1.png"]},
+      {text:"Still life assignment: the drawing and the reference image I took",
+       files:[{src:"emc100/2.png",label:"Drawing"},{src:"emc100/3.png",label:"Reference"}]}
+    ]},
+    "EMC 101 - Free hand and Digital Drawing":{tasks:[
+      {text:"Freehand drawing activities", files:["emc101/1.png","emc101/2.png"]},
+      {text:"Digital drawing activities",  files:["emc101/3.png","emc101/4.png"]}
+    ]},
+    "EMC 102 - Introduction to Animation":{tasks:[
+      {text:"Animation exercises", files:["emc102/1.png","emc102/2.png",
+        {src:"https://www.youtube.com/",label:"Watch my animation"}]}
+    ]},
+    "EMC 103 - Digital Photography":{tasks:[
+      {text:"Photography activities", files:["1p.JPG","2p.png","3p.png","4p.png","5p.png","6p.png","7p.png","8p.jpg","9p.JPG","10p.JPG","11p.JPG","12p.JPG","13p.jpg","14p.jpg","15p.jpg","16p.jpg"]}
+    ]},
+    "EMC 104 - Script Writing and Story Board Design":{tasks:[
+      {text:"Script", files:[{"src":"Home - Final Script.pdf", "src":"Home - Final Storyboard.pdf"}]},
+      {text:"Storyboard", files:[{"src":"Home - Final Storyboard.pdf"}]}
+    ]},
+    "EMC 200 - Principles of 2D Animation":{tasks:[
+      {text:"2D animation exercises", files:["emc200/1.png","emc200/2.png",
+        {src:"https://www.youtube.com/",label:"Watch on YouTube"}]}
+    ]},
+    "EMC 201 - Introduction to Game Design and Development anddddddddd EMC 203 - Applied Mathematics for Games ":{tasks:[
+      {text:"Game design document", files:[{src:"emc201/gdd.pdf",label:"Game Design Doc (PDF)"}]},
+      {text:"Game prototype", files:["emc201/1.png",{src:"https://itch.io/",label:"Play my game"}]}
+    ]},
+    "EMC 202 - Digital Image Manipulator and Typography":{tasks:[
+      {text:"Image manipulation", files:["emc202/1.png","emc202/2.png"]},
+      {text:"Typography", files:["emc202/3.png","emc202/4.png"]}
+    ]},
+  },
+
+  "Projects":{
+    "Project A":{tasks:[{text:"Add your project description here.", files:["projecta/1.png"]}]},
+    "Project B":{tasks:[{text:"Add your project description here.", files:["projectb/1.png"]}]}
+  },
+
+  "Others":{
+    "Coming Soon":{tasks:[{text:"Add your project description here.", files:[]}]}
+  }
+};
+const CAT_THUMBS = {"School Projects":"", "Projects":"", "Others":""};
+/* =================================================================== */
+
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))};
+let tab="about", cat=null, proj=null;
+const pw=$('pw'), panel=$('panel');
+
+function setTab(t){tab=t;cat=null;proj=null;render()}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* turn one file entry into a container */
+function fileHTML(f){
+  const o = typeof f==='string' ? {src:f} : f;
+  const src = o.src, s = src.toLowerCase().split('?')[0];
+  const base = src.split('/').pop();
+  if(/^https?:\/\//.test(src) && !/\.(png|jpe?g|gif|webp|svg)$/.test(s) && !/\.pdf$/.test(s)){
+    return `<a class="file doc link" href="${esc(src)}" target="_blank" rel="noopener"><span class="ico">LINK</span><span class="cap">${esc(o.label||src.replace(/^https?:\/\/(www\.)?/,''))}</span></a>`;
+  }
+  if(/\.pdf$/.test(s)){
+    return `<a class="file doc pdf" href="${esc(src)}" target="_blank" rel="noopener"><span class="ico">PDF</span><span class="cap">${esc(o.label||base)}</span></a>`;
+  }
+  return `<a class="file img" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(o.label||base)}" loading="lazy">${o.label?`<span class="cap">${esc(o.label)}</span>`:''}</a>`;
+}
+
+const isImg=s=>/\.(png|jpe?g|gif|webp|svg)$/i.test(s.split('?')[0]);
+function projThumb(p){
+  if(p.thumb)return p.thumb;
+  for(const t of p.tasks||[])for(const f of t.files||[]){const x=typeof f==='string'?f:f.src;if(isImg(x))return x}
+  return '';
+}
+function catThumb(c){
+  if(CAT_THUMBS[c])return CAT_THUMBS[c];
+  for(const p of Object.values(PROJECTS[c])){const t=projThumb(p);if(t)return t}
+  return '';
+}
+const thumbImg=x=>x?`<img src="${esc(x)}" alt="">`:'';
+
+function render(){
+  $('tAbout').setAttribute('aria-selected',tab==='about');
+  $('tProj').setAttribute('aria-selected',tab==='projects');
+  let h='<button class="x" id="close" aria-label="Close panel">×</button>';
+  if(tab==='about'){
+    h+=`<div class="about"><div class="photo">${ME.photo?`<img src="${esc(ME.photo)}" alt="My photo">`:'Your photo'}</div>
+    <div class="fields">
+     <div class="field"><b>Name:</b><span>${esc(ME.name)}</span></div>
+     <div class="field"><b>Birthday:</b><span>${esc(ME.birthday)}</span></div>
+     <div class="field"><b>Address:</b><span>${esc(ME.address)}</span></div></div></div>
+     <p class="bio">${esc(ME.bio)}</p>`;
+  } else if(!cat){
+    h+='<div class="grid" style="padding-right:34px">'+Object.keys(PROJECTS).map(c=>`<button class="card" data-c="${esc(c)}"><span class="thumb">${thumbImg(catThumb(c))}</span><small>${esc(c)}</small></button>`).join('')+'</div>';
+  } else if(!proj){
+    h+=`<p class="crumb"><button data-up="1">${esc(cat)}</button></p><div class="grid">`+Object.keys(PROJECTS[cat]).map(p=>`<button class="card" data-p="${esc(p)}"><span class="thumb">${thumbImg(projThumb(PROJECTS[cat][p]))}</span><small>${esc(p)}</small></button>`).join('')+'</div>';
+  } else {
+    h+=`<p class="crumb"><button data-top="1">${esc(cat)}</button> / ${esc(proj)}</p>`+
+      PROJECTS[cat][proj].tasks.map(t=>
+        `<p class="task">${esc(t.text)}</p>`+
+        (t.files&&t.files.length?`<div class="files">${t.files.map(fileHTML).join('')}</div>`:'<p class="empty">No files yet.</p>')
+      ).join('');
+  }
+  panel.innerHTML=h;
+  $('close').onclick=()=>{pw.hidden=true};
+  panel.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;render()});
+  panel.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{proj=b.dataset.p;render()});
+  const up=panel.querySelector('[data-up]');if(up)up.onclick=()=>{cat=null;render()};
+  const top=panel.querySelector('[data-top]');if(top)top.onclick=()=>{proj=null;render()};
+  /* missing image -> show which file is needed */
+  panel.querySelectorAll('.file.img img').forEach(img=>{
+    img.onerror=()=>{const a=img.parentElement;a.classList.add('missing');a.removeAttribute('href');
+      a.textContent='Missing: '+img.getAttribute('src')};
+  });
+  panel.querySelectorAll('.thumb img').forEach(i=>i.onerror=()=>i.remove());
+  /* missing about photo -> back to placeholder */
+  const ph=panel.querySelector('.photo img');
+  if(ph)ph.onerror=()=>{ph.parentElement.textContent='Your photo'};
+}
+$('tAbout').onclick=()=>{pw.hidden=false;setTab('about')};
+$('tProj').onclick=()=>{pw.hidden=false;setTab('projects')};
+$('play').onclick=()=>{show('game');pw.hidden=false;setTab('about')};
+$('back').onclick=()=>show('title');
+$('exit').onclick=()=>show('bye');
+render();
+</script>
+</body>
+</html>
