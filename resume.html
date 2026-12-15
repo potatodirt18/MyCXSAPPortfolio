@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --text: #212529;
+            --card: #ffffff;
+            --border: #ddd;
+            --accent: #6366f1;
+            --tab-inactive: #e9ecef;
+            --bg-overlay: rgba(255, 255, 255, 0.85); /* light overlay for readability */
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --text: #f1f5f9;
+            --card: #1e293b;
+            --border: #334155;
+            --tab-inactive: #334155;
+            --bg-overlay: rgba(15, 23, 42, 0.85); /* dark overlay for readability */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        /* === ✅ FIXED BODY WITH BACKGROUND IMAGE === */
+        body {
+            background: 
+                linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                url('bg1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text);
+            padding: 2rem;
+            padding-bottom: 90px;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* === ABOUT / PROFILE SECTION === */
+        .about-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+        }
+        .about-text h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+        .about-text p {
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        /* === CATEGORY TABS === */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            padding: 0.7rem 1.3rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--tab-inactive);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* === PROJECTS DISPLAY AREA === */
+        .projects-display {
+            min-height: 200px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+        .project-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .project-item img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+        .project-item h4 {
+            padding: 0.7rem 1rem 0.3rem;
+            font-size: 1rem;
+        }
+        .project-item p {
+            padding: 0 1rem 0.7rem;
+            font-size: 0.88rem;
+            opacity: 0.7;
+        }
+        .project-item a {
+            display: inline-block;
+            margin: 0 1rem 1rem;
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            opacity: 0.5;
+        }
+
+        /* === THEME TOGGLE === */
+        .theme-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+
+        .see-more-container {
+                text-align: center;
+                margin-top: 2rem;
+            }
+
+        .see-more-btn {
+                padding: 0.75rem 2rem;
+                background: var(--accent);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 1rem;
+                cursor: pointer;
+                text-decoration: none;
+                display: inline-block;
+                transition: transform 0.2s ease;
+            }
+
+        .see-more-btn:hover {
+                transform: translateY(-2px);
+            }
+
+    </style>
+</head>
+<body>
+
+    <!-- === ABOUT / PROFILE SECTION === -->
+    <div class="about-container">
+        <img src="pfp.jpg" alt="Profile Photo" class="profile-pic">
+        <div class="about-text">
+            <h1><p> About Me </h1> 
+            Hello! I'm Chelsy or Zay a self-taught graphic designer and editor with a kinda creative imagination, an artist(not really)
+             whose heart is full of passion for design, and inspired to influence others as well. <br>
+            I do video editing, 3d modeling/artist (soon) , and other creative works like blending? and scrapbooking. 
+            However, I specialize more on in graphic design. My signature editing style is focused on Y2K aesthetic,
+            though I can be flexible with other styles</p>
+        </div>
+    </div>
+
+    <!-- === CATEGORY TABS === -->
+     <h1>Projects</h1>
+     <br>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showCategory('All')">All Works</button>
+        <button class="tab-btn" onclick="showCategory('11')">1st year 1st semster subjects</button>
+
+        <button class="tab-btn" onclick="showCategory('12')">1st year 2nd semster subjects</button>
+
+        <button class="tab-btn" onclick="showCategory('21')">2nd year 1st semster subjects</button>
+
+        <button class="tab-btn" onclick="showCategory('others')">Others</button>
+    </div>
+
+    <!-- === PROJECTS AREA === -->
+    <div class="projects-display" id="projectsArea">
+        <!-- Projects will show here when you click a tab -->
+    </div>
+
+    <script>
+                const projects = {
+                    // 📦 GROUP 1: 1st Year 1st Semester
+                    "11": {
+                        items: [
+                            { img: "", title: "EMC 100 - Introduction to Multimedia Computing", desc: "1st year 1st semester", link: "emc100.html" },
+                            { img: "draw1.jpg", title: "EMC 101 - Freehand and Digital Drawing", desc: "1st year 1st semester", link: "emc101.html" },
+                        
+                        ],
+                        seeMoreLink: ""
+                    },
+                    
+                    // 📦 GROUP 2: 1st Year 2nd Semester
+                    "12": {
+                        items: [
+                           { img: "", title: "EMC 102 - Introduction to Animation", desc: "1st year 1st semester", link: "emc102.html" },
+                            { img: "1p.JPG", title: "EMC 103 - Photography", desc: "1st year 1st semester", link: "emc103.html" },
+                            { img: "", title: "EMC 104 - Script Writing & Storyboard Design", desc: "1st year 1st semester", link: "emc104.html" },
+                        ],
+                        seeMoreLink: ""
+                    },
+                    
+                    // 📦 GROUP 3: 2nd Year 1st Semester
+                    "21": {
+                        items: [
+                            { img: "", title: "EMC 200 - Principles of 2D Animation", desc: "2nd year 1st semester", link: "emc200.html" },
+                            { img: "", title: "EMC 202 - Digital Image Manipulation & Typography", desc: "2nd year 1st semester", link: "emc202.html" },
+                            { img: "", title: "EMC 201 & 203 - Game Design & Applied Math", desc: "2nd year 1st semester", link: "emc201_203.html" },
+                        ],
+                        seeMoreLink: ""
+                    },
+                    
+                    // 📦 GROUP 4: Others
+                    "others": {
+                        items: [
+                            { img: "", title: "Others", desc: "Illustrations & sketches", link: "#" },
+                        ],
+                        seeMoreLink: ""
+                    }
+                };
+
+                // Show ALL projects combined
+                Object.defineProperty(projects, 'All', {
+                    get() {
+                        let allItems = [];
+                        Object.values(projects).forEach(cat => allItems.push(...cat.items));
+                        return allItems;
+                    }
+                });
+
+                // Show selected category
+                function showCategory(category) {
+                    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                    
+                    if (event && event.target) {
+                        event.target.classList.add('active');
+                    }
+
+                    const area = document.getElementById('projectsArea');
+
+                    // Special case for "All Works" tab
+                    if (category === 'All') {
+                        const list = projects.All;
+                        if (!list || list.length === 0) {
+                            area.innerHTML = '<p class="empty-state">No projects here yet — check back soon!</p>';
+                            return;
+                        }
+                        area.innerHTML = '<div class="project-grid">' + list.map(p => `
+                            <div class="project-item">
+                                ${p.img ? `<img src="${p.img}" alt="${p.title}">` : ''}
+                                <h4>${p.title}</h4>
+                                <p>${p.desc}</p>
+                                <a href="${p.link}" target="_blank">View Project →</a>
+                            </div>
+                        `).join('') + '</div>';
+                        return;
+                    }
+
+                    // Individual group
+                    const cat = projects[category];
+                    if (!cat || cat.items.length === 0) {
+                        area.innerHTML = '<p class="empty-state">No projects here yet — check back soon!</p>';
+                        return;
+                    }
+
+                    // Build project grid
+                    let html = '<div class="project-grid">' + cat.items.map(p => `
+                        <div class="project-item">
+                            ${p.img ? `<img src="${p.img}" alt="${p.title}">` : ''}
+                            <h4>${p.title}</h4>
+                            <p>${p.desc}</p>
+                            <a href="${p.link}" target="_blank">View Project →</a>
+                        </div>
+                    `).join('') + '</div>';
+
+                    // See More button
+                    if (cat.seeMoreLink && cat.seeMoreLink !== "") {
+                        html += `
+                            <div class="see-more-container">
+                                <a href="${cat.seeMoreLink}" class="see-more-btn">See More →</a>
+                            </div>
+                        `;
+                    }
+
+                    area.innerHTML = html;
+                }
+
+                showCategory('All');
+                document.querySelector('.tab-btn').classList.add('active');
+                </script>
+
+
+                </body>
+                </html>
